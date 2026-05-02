@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.angular
+**/.cache
+**/.env
+data/*.db
+backend/prisma/migrations
+frontend/out-tsc

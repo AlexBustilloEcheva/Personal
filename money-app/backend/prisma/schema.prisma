@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id             String        @id @default(uuid())
+  name           String
+  type           String
+  currency       String        @default("EUR")
+  initialBalance Decimal       @default(0)
+  transactions   Transaction[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([type])
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  name         String
+  type         String
+  color        String?
+  icon         String?
+  transactions Transaction[]
+  budgets      Budget[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([type])
+}
+
+model Transaction {
+  id          String            @id @default(uuid())
+  accountId   String
+  categoryId  String?
+  date        DateTime
+  description String
+  amount      Decimal
+  type        String
+  source      String             @default("MANUAL")
+  externalId  String?
+  notes       String?
+  account     Account           @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  category    Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([date])
+  @@index([accountId])
+  @@index([categoryId])
+  @@index([type])
+  @@unique([source, externalId])
+}
+
+model Budget {
+  id           String   @id @default(uuid())
+  categoryId   String
+  month        String
+  limitAmount  Decimal
+  category     Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([categoryId, month])
+  @@index([month])
+}
