@@ -160,7 +160,7 @@ import { Account, Category, Transaction, TransactionSource, TransactionType } fr
               </ng-container>
               <ng-container matColumnDef="amount">
                 <th mat-header-cell *matHeaderCellDef class="right">Importe</th>
-                <td mat-cell *matCellDef="let transaction" class="right">{{ transaction.amount | number:'1.2-2' }}</td>
+                <td mat-cell *matCellDef="let transaction" class="right">{{ displayAmount(transaction.amount) | number:'1.2-2' }}</td>
               </ng-container>
               <ng-container matColumnDef="source">
                 <th mat-header-cell *matHeaderCellDef>Origen</th>
@@ -326,5 +326,9 @@ export class TransactionsPageComponent implements OnInit {
 
   private today() {
     return new Date().toISOString().slice(0, 10);
+  }
+
+  displayAmount(amount: number) {
+    return Math.abs(amount);
   }
 }

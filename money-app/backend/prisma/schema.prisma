@@ -14,6 +14,7 @@ model Account {
   currency       String        @default("EUR")
   initialBalance Decimal       @default(0)
   transactions   Transaction[]
+  importBatches  ImportBatch[]
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
@@ -38,23 +39,30 @@ model Transaction {
   id          String            @id @default(uuid())
   accountId   String
   categoryId  String?
+  importBatchId String?
   date        DateTime
   description String
+  rawDescription String?
   amount      Decimal
   type        String
   source      String             @default("MANUAL")
   externalId  String?
+  rowHash     String?
   notes       String?
   account     Account           @relation(fields: [accountId], references: [id], onDelete: Cascade)
   category    Category?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  importBatch ImportBatch?      @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 
   @@index([date])
   @@index([accountId])
   @@index([categoryId])
+  @@index([importBatchId])
+  @@index([rowHash])
   @@index([type])
   @@unique([source, externalId])
+  @@unique([accountId, rowHash])
 }
 
 model Budget {
@@ -68,4 +76,24 @@ model Budget {
 
   @@unique([categoryId, month])
   @@index([month])
+}
+
+model ImportBatch {
+  id           String       @id @default(uuid())
+  source       String
+  accountId    String
+  fileName     String
+  status       String
+  totalRows    Int          @default(0)
+  importedRows Int          @default(0)
+  skippedRows  Int          @default(0)
+  errorRows    Int          @default(0)
+  account      Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([accountId])
+  @@index([source])
+  @@index([status])
 }

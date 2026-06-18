@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Transaction, TransactionSource, TransactionType } from './models';
+import { Transaction, TransactionSource, TransactionType, TransactionsRecategorizeSummary } from './models';
 
 export interface TransactionFilters {
   month?: string;
@@ -53,5 +53,9 @@ export class TransactionsApiService {
 
   delete(id: string): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  recategorize(): Observable<TransactionsRecategorizeSummary> {
+    return this.http.post<TransactionsRecategorizeSummary>(`${this.baseUrl}/recategorize`, {});
   }
 }

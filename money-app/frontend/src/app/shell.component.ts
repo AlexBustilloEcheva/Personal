@@ -28,6 +28,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
           <a mat-list-item routerLink="/accounts" routerLinkActive="active">Accounts</a>
           <a mat-list-item routerLink="/categories" routerLinkActive="active">Categories</a>
           <a mat-list-item routerLink="/transactions" routerLinkActive="active">Transactions</a>
+          <a mat-list-item routerLink="/imports" routerLinkActive="active">Importaciones</a>
           <a mat-list-item routerLink="/budgets" routerLinkActive="active">Budgets</a>
           <a mat-list-item routerLink="/settings" routerLinkActive="active">Settings</a>
         </mat-nav-list>

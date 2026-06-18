@@ -143,4 +143,9 @@ export class TransactionsController {
   remove(@Param('id') id: string) {
     return this.transactionsService.remove(id);
   }
+
+  @Post('recategorize')
+  recategorize() {
+    return this.transactionsService.recategorizeAll();
+  }
 }
